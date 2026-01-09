@@ -1,0 +1,358 @@
+/* ==========================================
+   KARYA PAGE STYLES
+   ========================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+/* ==========================================
+   HEADER
+   ========================================== */
+header {
+    background-color: #5566D6;
+    padding: 15px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #fff;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #d32f2f;
+}
+
+.navbar-nav .nav-link {
+    color: #fff !important;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 8px 16px !important;
+}
+
+.navbar-nav .nav-link:hover {
+    color: #d32f2f !important;
+}
+
+.dropdown-menu {
+    background-color: #fff;
+    border: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.dropdown-item {
+    padding: 12px 20px;
+    transition: all 0.2s;
+}
+
+.dropdown-item.active {
+    background-color: #e0f2fe;
+    color: #0284c7;
+    font-weight: 600;
+}
+
+.dropdown-item:hover {
+    background-color: #f5f5f5;
+    color: #d32f2f;
+    padding-left: 25px;
+}
+
+/* ==========================================
+   PAGE HEADER
+   ========================================== */
+.page-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 60px 0;
+    color: #fff;
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.page-header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.page-header p {
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+/* ==========================================
+   KARYA GRID
+   ========================================== */
+.karya-grid {
+    margin-bottom: 60px;
+    width: 100%;
+}
+
+.karya-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+
+.karya-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+}
+
+.karya-image {
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+    position: relative;
+}
+
+.karya-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.karya-card:hover .karya-image img {
+    transform: scale(1.15);
+}
+
+.karya-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.karya-card:hover .karya-overlay {
+    opacity: 1;
+}
+
+.karya-title {
+    padding: 20px;
+    text-align: center;
+    background-color: #f8f9fa;
+}
+
+.karya-title h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #000;
+    margin: 0;
+    line-height: 1.4;
+}
+
+/* ==========================================
+   EMPTY STATE
+   ========================================== */
+.empty-state {
+    text-align: center;
+    padding: 100px 20px;
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.empty-state h3 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.empty-state p {
+    color: #666;
+    font-size: 16px;
+    margin-bottom: 25px;
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+.main-footer {
+    background-color: #003366;
+    color: #fff;
+    padding: 60px 0 0;
+    margin-top: 80px;
+}
+
+.footer-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.footer-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #bbb;
+    margin: 0;
+}
+
+.footer-subtitle {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: #bbb;
+    text-decoration: none;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.footer-links a:hover {
+    color: #d32f2f;
+    transform: translateX(5px);
+}
+
+.footer-contact {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #bbb;
+    margin: 0;
+}
+
+.footer-contact strong {
+    color: #fff;
+    font-weight: 600;
+}
+
+.footer-bottom {
+    margin-top: 50px;
+    padding: 25px 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #888;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* ==========================================
+   FOOTER RESPONSIVE
+   ========================================== */
+@media (max-width: 768px) {
+    .main-footer {
+        padding: 40px 0 0;
+        margin-top: 60px;
+    }
+    
+    .footer-title {
+        font-size: 20px;
+        text-align: center;
+    }
+    
+    .footer-text {
+        text-align: center;
+    }
+    
+    .footer-subtitle {
+        font-size: 16px;
+        text-align: center;
+        margin-top: 30px;
+    }
+    
+    .footer-links {
+        text-align: center;
+    }
+    
+    .footer-contact {
+        text-align: center;
+    }
+    
+    .footer-bottom {
+        margin-top: 30px;
+        padding: 20px 0;
+    }
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+@media (max-width: 992px) {
+    .karya-title {
+        font-size: 36px;
+    }
+    
+    .section-title {
+        font-size: 28px;
+    }
+}
+
+@media (max-width: 768px) {
+    .detail-section {
+        padding: 40px 0 60px;
+    }
+    
+    .karya-title {
+        font-size: 28px;
+    }
+    
+    .karya-description h3 {
+        font-size: 20px;
+    }
+    
+    .karya-description p {
+        font-size: 15px;
+    }
+    
+    .section-title {
+        font-size: 24px;
+        margin-bottom: 30px;
+    }
+    
+    .related-section {
+        margin-top: 60px;
+        padding-top: 40px;
+    }
+    
+    .share-buttons {
+        flex-direction: column;
+    }
+    
+    .share-btn {
+        justify-content: center;
+    }
+}

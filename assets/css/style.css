@@ -1,0 +1,764 @@
+/* ==========================================
+   GLOBAL STYLES
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+/* ==========================================
+   HEADER & NAVIGATION - TRANSPARENT TO SOLID
+   ========================================== */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background-color: transparent;
+    padding: 20px 0;
+    z-index: 1000;
+    transition: all 0.4s ease;
+}
+
+header.transparent {
+    background-color: transparent;
+    box-shadow: none;
+}
+
+header.scrolled {
+    background-color: #5566D6;
+    padding: 12px 0;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #fff;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.logo span {
+    color: #d32f2f;
+}
+
+.navbar-toggler {
+    border-color: rgba(255,255,255,0.5);
+    padding: 8px 12px;
+}
+
+.navbar-toggler:focus {
+    box-shadow: 0 0 0 0.25rem rgba(255,255,255,0.25);
+}
+
+.navbar-toggler-icon {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba(255, 255, 255, 0.95)' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+.navbar-nav .nav-link {
+    color: #fff !important;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 8px 16px !important;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.navbar-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 5px;
+    left: 16px;
+    right: 16px;
+    height: 2px;
+    background-color: #d32f2f;
+    transform: scaleX(0);
+    transition: transform 0.3s ease;
+}
+
+.navbar-nav .nav-link:hover::after {
+    transform: scaleX(1);
+}
+
+.navbar-nav .nav-link:hover {
+    color: #d32f2f !important;
+}
+
+.dropdown-menu {
+    background-color: #fff;
+    border: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    border-radius: 8px;
+    margin-top: 10px;
+    padding: 8px 0;
+}
+
+.dropdown-item {
+    padding: 12px 20px;
+    transition: all 0.2s;
+    font-size: 14px;
+}
+
+.dropdown-item.active {
+    background-color: #e0f2fe;
+    color: #0284c7;
+    font-weight: 600;
+}
+
+.dropdown-item:hover {
+    background-color: #f5f5f5;
+    color: #d32f2f;
+    padding-left: 25px;
+}
+
+/* ==========================================
+   HERO SECTION
+   ========================================== */
+.hero {
+    position: relative;
+    height: 480px;
+    background: linear-gradient(to right, rgba(0,0,0,0.6), rgba(0,0,0,0.3)), 
+                url('https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1600&h=900&fit=crop');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    color: #fff;
+    margin-top: 0;
+}
+
+.live-badge {
+    display: inline-block;
+    background-color: #d32f2f;
+    color: #fff;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.hero h1 {
+    font-size: 56px;
+    line-height: 1.2;
+    margin-bottom: 25px;
+    font-weight: 700;
+}
+
+.watch-btn {
+    background-color: rgba(255,255,255,0.2);
+    color: #fff;
+    border: 2px solid #fff;
+    padding: 12px 24px;
+    font-size: 14px;
+    font-weight: bold;
+    border-radius: 25px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.watch-btn:hover {
+    background-color: #fff;
+    color: #000;
+}
+
+/* ==========================================
+   SECTION TITLE
+   ========================================== */
+.section-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 3px solid #000;
+    display: inline-block;
+    width: 100%;
+}
+
+/* ==========================================
+   HOT NEWS GRID (5 KOLOM)
+   ========================================== */
+.hot-news-slider {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.hot-card {
+    position: relative;
+    height: 280px;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+.hot-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+
+.hot-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.hot-card:hover img {
+    transform: scale(1.05);
+}
+
+.hot-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.6) 50%, transparent 100%);
+    padding: 20px 15px 15px;
+    color: #fff;
+}
+
+.hot-overlay .category-badge {
+    display: inline-block;
+    background-color: #d32f2f;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 600;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.hot-overlay h3 {
+    font-size: 16px;
+    line-height: 1.4;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #fff;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;  /* AKTIFKAN INI - hapus comment */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.hot-overlay .date {
+    font-size: 12px;
+    opacity: 0.9;
+    color: #ddd;
+}
+
+/* ==========================================
+   HEADLINE FEATURED
+   ========================================== */
+.headline-featured {
+    position: relative;
+    height: 450px;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+}
+
+.headline-featured img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+}
+
+.headline-featured:hover img {
+    transform: scale(1.05);
+}
+
+.headline-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.7) 50%, transparent 100%);
+    padding: 35px;
+    color: #fff;
+}
+
+.headline-overlay h2 {
+    font-size: 28px;
+    margin-bottom: 12px;
+    line-height: 1.3;
+    font-weight: 700;
+}
+
+.headline-overlay p {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+    opacity: 0.95;
+}
+
+.headline-date {
+    font-size: 12px;
+    opacity: 0.85;
+}
+
+/* ==========================================
+   STUDENT WORKS CARDS (KARYA)
+   ========================================== */
+.student-work-card {
+    position: relative;
+    height: 120px;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 15px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.student-work-card:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+}
+
+.student-work-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.student-work-card:hover img {
+    transform: scale(1.05);
+}
+
+.student-work-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(to right, rgba(0,0,0,0.75), rgba(0,0,0,0.3));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: #fff;
+}
+
+.student-work-overlay h3 {
+    font-size: 22px;
+    font-weight: 700;
+    text-align: center;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+/* ==========================================
+   LATEST NEWS
+   ========================================== */
+.news-item {
+    display: flex;
+    gap: 15px;
+    padding: 20px 0;
+    border-bottom: 1px solid #e0e0e0;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.news-item:last-child {
+    border-bottom: none;
+}
+
+.news-item:hover {
+    background-color: #f9f9f9;
+}
+
+.news-thumb {
+    width: 120px;
+    height: 90px;
+    border-radius: 6px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.news-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.news-item:hover .news-thumb img {
+    transform: scale(1.1);
+}
+
+.news-info {
+    flex: 1;
+}
+
+.news-info h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    line-height: 1.4;
+    font-weight: 600;
+    color: #000;
+}
+
+.news-info p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 10px;
+}
+
+.news-meta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.news-date {
+    font-size: 12px;
+    color: #999;
+}
+
+.news-tag {
+    display: inline-block;
+    background-color: #e0e0e0;
+    padding: 4px 12px;
+    font-size: 11px;
+    border-radius: 4px;
+    color: #555;
+    font-weight: 500;
+}
+
+/* ==========================================
+   PAGINATION
+   ========================================== */
+.pagination {
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.pagination .page-link {
+    color: #003366;
+    border: 1px solid #dee2e6;
+    padding: 8px 14px;
+    margin: 0 3px;
+    border-radius: 4px;
+}
+
+.pagination .page-item.active .page-link {
+    background-color: #003366;
+    border-color: #003366;
+}
+
+.pagination .page-link:hover {
+    background-color: #f0f0f0;
+    border-color: #003366;
+}
+
+/* ==========================================
+   AGENDAS
+   ========================================== */
+.agenda-item {
+    display: flex;
+    gap: 15px;
+    padding: 18px;
+    margin-bottom: 12px;
+    background-color: #f8f9fa;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    border-left: 4px solid #d0d0d0;
+}
+
+.agenda-item:hover {
+    background-color: #e9ecef;
+    border-left-color: #003366;
+    transform: translateX(3px);
+}
+
+.agenda-date {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #fff;
+    padding: 12px;
+    border-radius: 8px;
+    text-align: center;
+    min-width: 75px;
+    flex-shrink: 0;
+}
+
+.agenda-date .day {
+    font-size: 28px;
+    font-weight: 700;
+    display: block;
+    line-height: 1;
+}
+
+.agenda-date .month {
+    font-size: 13px;
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-top: 4px;
+    display: block;
+}
+
+.agenda-info h4 {
+    font-size: 16px;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #000;
+}
+
+.agenda-time {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 4px;
+}
+
+.agenda-location {
+    font-size: 12px;
+    color: #999;
+}
+
+/* ==========================================
+   RESPONSIVE MEDIA QUERIES
+   ========================================== */
+@media (max-width: 1200px) {
+    .hot-news-slider {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 992px) {
+    header {
+        background-color: #003366 !important;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        padding: 12px 0;
+    }
+    
+    header.transparent {
+        background-color: rgba(0, 51, 102, 0.95) !important;
+    }
+    
+    .navbar-collapse {
+        background-color: #003366;
+        margin-top: 15px;
+        padding: 15px;
+        border-radius: 8px;
+    }
+    
+    .navbar-nav .nav-link::after {
+        display: none;
+    }
+    
+    .hot-news-slider {
+        grid-template-columns: repeat(3, 1fr);
+    }
+    
+    .hero h1 {
+        font-size: 42px;
+    }
+}
+
+@media (max-width: 768px) {
+    .logo {
+        font-size: 20px;
+    }
+    
+    header {
+        padding: 10px 0 !important;
+    }
+    
+    .hot-news-slider {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    
+    .hot-card {
+        height: 220px;
+    }
+    
+    .hero h1 {
+        font-size: 36px;
+    }
+    
+    .student-work-card {
+        height: 100px;
+    }
+    
+    .student-work-overlay h3 {
+        font-size: 18px;
+    }
+    
+    .headline-featured {
+        height: 350px;
+    }
+    
+    .headline-overlay h2 {
+        font-size: 22px;
+    }
+    
+    .news-thumb {
+        width: 100px;
+        height: 75px;
+    }
+    
+    .news-info h3 {
+        font-size: 16px;
+    }
+    
+    .agenda-date {
+        min-width: 65px;
+    }
+    
+    .agenda-date .day {
+        font-size: 24px;
+    }
+}
+
+@media (max-width: 576px) {
+    .hot-news-slider {
+        grid-template-columns: 1fr;
+    }
+    
+    .hot-card {
+        height: 250px;
+    }
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+.main-footer {
+    background-color: #003366;
+    color: #fff;
+    padding: 60px 0 0;
+    margin-top: 80px;
+}
+
+.footer-title {
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.footer-text {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #bbb;
+    margin: 0;
+}
+
+.footer-subtitle {
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 20px;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: #bbb;
+    text-decoration: none;
+    font-size: 15px;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.footer-links a:hover {
+    color: #d32f2f;
+    transform: translateX(5px);
+}
+
+.footer-contact {
+    font-size: 15px;
+    line-height: 1.8;
+    color: #bbb;
+    margin: 0;
+}
+
+.footer-contact strong {
+    color: #fff;
+    font-weight: 600;
+}
+
+.footer-bottom {
+    margin-top: 50px;
+    padding: 25px 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    text-align: center;
+}
+
+.footer-bottom p {
+    color: #888;
+    font-size: 14px;
+    margin: 0;
+}
+
+/* ==========================================
+   FOOTER RESPONSIVE
+   ========================================== */
+@media (max-width: 768px) {
+    .main-footer {
+        padding: 40px 0 0;
+        margin-top: 60px;
+    }
+    
+    .footer-title {
+        font-size: 20px;
+        text-align: center;
+    }
+    
+    .footer-text {
+        text-align: center;
+    }
+    
+    .footer-subtitle {
+        font-size: 16px;
+        text-align: center;
+        margin-top: 30px;
+    }
+    
+    .footer-links {
+        text-align: center;
+    }
+    
+    .footer-contact {
+        text-align: center;
+    }
+    
+    .footer-bottom {
+        margin-top: 30px;
+        padding: 20px 0;
+    }
+}

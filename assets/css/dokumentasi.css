@@ -1,0 +1,539 @@
+/* ==========================================
+   GLOBAL & HEADER
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+/* Header */
+header {
+    background-color: #5566D6;
+    padding: 15px 0;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: #fff;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #d32f2f;
+}
+
+.navbar-nav .nav-link {
+    color: #fff !important;
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 8px 16px !important;
+    transition: color 0.3s;
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+    color: #d32f2f !important;
+}
+
+/* ==========================================
+   PAGE HEADER
+   ========================================== */
+.page-header {
+    background: linear-gradient(135deg, #5566D6 0%, #004f9e 100%);
+    color: #fff;
+    padding: 80px 0 60px;
+    text-align: center;
+    margin-top: 0;
+}
+
+.page-header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.page-header p {
+    font-size: 18px;
+    opacity: 0.9;
+}
+
+/* ==========================================
+   DOKUMENTASI SECTION
+   ========================================== */
+.dokumentasi-section {
+    padding: 60px 0;
+}
+
+.experience-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 30px;
+}
+
+.experience-card {
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.experience-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+}
+
+.experience-image {
+    position: relative;
+    width: 100%;
+    height: 240px;
+    overflow: hidden;
+}
+
+.experience-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.experience-card:hover .experience-image img {
+    transform: scale(1.1);
+}
+
+.experience-overlay {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+}
+
+.experience-year {
+    background-color: rgba(0, 51, 102, 0.9);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.experience-info {
+    padding: 25px;
+}
+
+.experience-info h3 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: #003366;
+    line-height: 1.4;
+}
+
+.experience-info p {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ==========================================
+   EMPTY STATE
+   ========================================== */
+.empty-state {
+    text-align: center;
+    padding: 80px 20px;
+    color: #999;
+}
+
+.empty-state svg {
+    color: #ddd;
+    margin-bottom: 20px;
+}
+
+.empty-state h3 {
+    font-size: 24px;
+    font-weight: 600;
+    color: #666;
+    margin-bottom: 10px;
+}
+
+.empty-state p {
+    font-size: 16px;
+    color: #999;
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+.footer {
+    background-color: #003366;
+    color: #fff;
+    padding: 50px 0 0;
+    margin-top: 80px;
+}
+
+.footer h4 {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.footer h5 {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.footer p {
+    color: #bbb;
+    line-height: 1.8;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: #bbb;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: #d32f2f;
+}
+
+.footer-bottom {
+    margin-top: 40px;
+    padding: 20px 0;
+    border-top: 1px solid #333;
+    text-align: center;
+    color: #999;
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+@media (max-width: 768px) {
+    .page-header h1 {
+        font-size: 36px;
+    }
+
+    .page-header p {
+        font-size: 16px;
+    }
+
+    .experience-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .dokumentasi-section {
+        padding: 40px 0;
+    }
+}
+
+/* ==========================================
+   DETAIL PAGE STYLES
+   ========================================== */
+.detail-section {
+    padding: 60px 0;
+    min-height: calc(100vh - 200px);
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #003366;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    padding: 10px 20px;
+    border: 2px solid #003366;
+    border-radius: 25px;
+    transition: all 0.3s;
+}
+
+.back-btn:hover {
+    background-color: #003366;
+    color: #fff;
+    transform: translateX(-5px);
+}
+
+.detail-header {
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.badge-year {
+    display: inline-block;
+    background: linear-gradient(135deg, #003366 0%, #004080 100%);
+    color: #fff;
+    padding: 8px 20px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.detail-header h1 {
+    font-size: 42px;
+    font-weight: 700;
+    color: #003366;
+    margin-bottom: 20px;
+    line-height: 1.3;
+}
+
+.detail-header p {
+    font-size: 18px;
+    color: #666;
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* ==========================================
+   PHOTO GALLERY - MASONRY LAYOUT
+   ========================================== */
+.photo-gallery {
+    column-count: 3;
+    column-gap: 20px;
+}
+
+.photo-gallery a {
+    display: block;
+    margin-bottom: 20px;
+    break-inside: avoid;
+    position: relative;
+    overflow: hidden;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.photo-gallery a:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+}
+
+.photo-gallery img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+    transition: transform 0.3s ease;
+}
+
+.photo-gallery a:hover img {
+    transform: scale(1.05);
+}
+
+/* Lightbox Override */
+.lb-data .lb-close {
+    background: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzAiIGhlaWdodD0iMzAiIHZpZXdCb3g9IjAgMCAzMCAzMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cGF0aCBkPSJNMjMgN0w3IDIzTTcgN0wyMyAyMyIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48L3N2Zz4=) no-repeat;
+}
+
+/* ==========================================
+   RESPONSIVE - DETAIL PAGE
+   ========================================== */
+@media (max-width: 1024px) {
+    .photo-gallery {
+        column-count: 2;
+        column-gap: 15px;
+    }
+    
+    .detail-header h1 {
+        font-size: 36px;
+    }
+}
+
+@media (max-width: 768px) {
+    .detail-section {
+        padding: 40px 0;
+    }
+    
+    .photo-gallery {
+        column-count: 1;
+        column-gap: 0;
+    }
+    
+    .photo-gallery a {
+        margin-bottom: 15px;
+    }
+    
+    .detail-header h1 {
+        font-size: 28px;
+    }
+    
+    .detail-header p {
+        font-size: 16px;
+    }
+    
+    .back-btn {
+        font-size: 13px;
+        padding: 8px 16px;
+    }
+}
+
+/* ==========================================
+   DETAIL PAGE - MASONRY GALLERY
+   ========================================== */
+.detail-section {
+    padding: 60px 0 80px;
+    background-color: #fff;
+}
+
+.back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #003366;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 40px;
+    padding: 12px 24px;
+    border: 2px solid #003366;
+    border-radius: 30px;
+    transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+    background-color: #003366;
+    color: #fff;
+    transform: translateX(-5px);
+}
+
+.detail-header {
+    text-align: center;
+    margin-bottom: 60px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.badge-year {
+    display: inline-block;
+    background: linear-gradient(135deg, #003366 0%, #005599 100%);
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    letter-spacing: 0.5px;
+}
+
+.detail-header h1 {
+    font-size: 48px;
+    font-weight: 700;
+    color: #003366;
+    margin-bottom: 20px;
+    line-height: 1.2;
+}
+
+.detail-header p {
+    font-size: 18px;
+    color: #666;
+    line-height: 1.8;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* Masonry Gallery */
+.photo-gallery {
+    column-count: 3;
+    column-gap: 20px;
+}
+
+.photo-gallery a {
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 20px;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+}
+
+/* Empty State */
+.empty-state {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.empty-state svg {
+    color: #ccc;
+    margin-bottom: 30px;
+}
+
+.empty-state h3 {
+    font-size: 28px;
+    color: #666;
+    margin-bottom: 15px;
+}
+
+.empty-state p {
+    font-size: 16px;
+    color: #999;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .photo-gallery {
+        column-count: 2;
+        column-gap: 15px;
+    }
+    
+    .detail-header h1 {
+        font-size: 38px;
+    }
+}
+
+@media (max-width: 768px) {
+    .detail-section {
+        padding: 40px 0 60px;
+    }
+    
+    .photo-gallery {
+        column-count: 1;
+    }
+    
+    .photo-gallery a {
+        margin-bottom: 15px;
+    }
+    
+    .detail-header h1 {
+        font-size: 32px;
+    }
+    
+    .detail-header p {
+        font-size: 16px;
+    }
+    
+    .detail-header {
+        margin-bottom: 40px;
+        padding-bottom: 30px;
+    }
+}
